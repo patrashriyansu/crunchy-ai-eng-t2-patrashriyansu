@@ -1,0 +1,46 @@
+{
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "train": 800,
+  "test": 200,
+  "seed": 42,
+  "scratch_accuracy": 0.6349999904632568,
+  "transfer_accuracy": 0.8799999952316284,
+  "augmented_transfer_accuracy": 0.875,
+  "misclassifications": 73,
+  "gradcam_wrong_shown": 4,
+  "border_heat_fractions": [
+    0.407713383436203,
+    0.3451087176799774,
+    0.4041602313518524,
+    0.3687175512313843,
+    0.38574740290641785,
+    0.3371245265007019,
+    0.3771608769893646,
+    0.3161245882511139
+  ],
+  "border_occlusion_search": {
+    "examined_errors": 73,
+    "largest_predicted_logit_drop": 7.810857772827148,
+    "original_prediction": "Forest",
+    "masked_prediction": "River"
+  },
+  "attack": {
+    "epsilon": 0.01,
+    "true": "SeaLake",
+    "adversarial": "Forest",
+    "linf": 0.01000000536441803
+  },
+  "seconds": 19.776152800302953,
+  "device": "CPU"
+}
