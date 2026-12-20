@@ -15,3 +15,11 @@ Across all targets, the mean probability assigned to the target class changed by
 The intervention shows that changing border pixels can cause a prediction to change while the center stays fixed. A cross-class border can contain genuine evidence for the donor class, and compositing introduces seams. EuroSAT has no foreground masks for these patches. The study therefore cannot establish that the border is semantically irrelevant background or that every original error resulted from a spurious feature.
 
 Dataset attribution and download instructions are in the README.
+
+## Known spurious feature experiment
+
+To test a feature known to be unrelated to the land cover, a separate CNN was trained with a class-coded 16 × 16 colored corner marker. The marker was added to each training image using its label. On the same 200 held-out images, accuracy was 96.5% with the matching marker and 22.0% without it.
+
+Changing only the marker to each of the nine other class colors produced 1,800 counterfactual pairs. Of the 1,737 pairs with an originally correct prediction, 1,384 switched to the marker class (79.7%). Accuracy across all changed-marker pairs was 4.3%. See `results/spurious_marker.json` and `results/spurious_marker_examples.png`.
+
+Run `python spurious_marker.py --data PATH` to reproduce this separate experiment. The recorded run used CPU. The marker is deliberately synthetic. Its effect demonstrates a spurious feature in the marker-trained model and does not establish that the original CNN learned that marker or that natural borders are irrelevant.

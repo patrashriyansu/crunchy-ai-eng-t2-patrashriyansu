@@ -35,6 +35,7 @@ if __name__ == "__main__":
     assets = {f"Sample image {i}":f"samples/{i}.png" for i in range(len(m["images"]))}
     assets.update({"Grad-CAM analysis":"results/gradcam.png","Adversarial comparison":"results/adversarial.png",
                    "Controlled border examples":"results/background_examples.png",
+                   "Spurious marker examples":"results/spurious_marker_examples.png",
                    "Measured results":"results/metrics.json"})
     serve("EuroSAT image classifier","Select a sample image to run the trained scratch CNN. Images below correspond to the numbered samples.",
           [{"name":"sample","label":"Sample image number","options":[str(i) for i in range(len(m["images"]))]}],predict,assets)

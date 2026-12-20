@@ -1,0 +1,40 @@
+{
+  "seed": 42,
+  "epochs": 12,
+  "device": "cpu",
+  "test_images": 200,
+  "marker": "16x16 solid RGB corner, class-coded",
+  "matched_accuracy": 0.9649999737739563,
+  "clean_accuracy": 0.2199999988079071,
+  "counterfactual_pairs": 1800,
+  "originally_correct_pairs": 1737,
+  "donor_class_flips": 1384,
+  "donor_flip_rate": 0.7967760562896729,
+  "counterfactual_accuracy": 0.04277777671813965,
+  "examples": [
+    {
+      "target_index": 29,
+      "true": "Pasture",
+      "marker_class": "AnnualCrop",
+      "prediction": "AnnualCrop"
+    },
+    {
+      "target_index": 163,
+      "true": "Pasture",
+      "marker_class": "AnnualCrop",
+      "prediction": "AnnualCrop"
+    },
+    {
+      "target_index": 28,
+      "true": "Pasture",
+      "marker_class": "AnnualCrop",
+      "prediction": "AnnualCrop"
+    },
+    {
+      "target_index": 3,
+      "true": "Pasture",
+      "marker_class": "AnnualCrop",
+      "prediction": "AnnualCrop"
+    }
+  ]
+}

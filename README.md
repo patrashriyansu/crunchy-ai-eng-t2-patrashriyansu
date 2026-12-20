@@ -21,3 +21,5 @@ Install `requirements-web.txt` and run `python web_demo.py`. Open port 8000 or t
 ## Deployment
 
 [Open the public demo](https://crunchy-ai-eng-t2-patrashriyansu.onrender.com)
+
+The completed Colab GPU run is recorded in [GPU_RUN.md](GPU_RUN.md). The controlled replacement experiment is described in [BACKGROUND_STUDY.md](BACKGROUND_STUDY.md).
