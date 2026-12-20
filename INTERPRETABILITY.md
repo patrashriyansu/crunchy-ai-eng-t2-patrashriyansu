@@ -7,3 +7,5 @@ The four error maps placed approximately 41%, 35%, 40% and 37% of their heat in 
 The FGSM example in `results/adversarial.png` changes the prediction from SeaLake to Forest at an L-infinity perturbation of approximately 0.01 on the [0, 1] pixel scale. The images are small enough that this perturbation is hard to see in the displayed pair.
 
 I would avoid deployment for consequential land-use decisions without geographically separated evaluation, calibration and robustness tests. The random split may contain nearby satellite patches and the small sample gives uncertain class-level results.
+
+The controlled replacement study in [BACKGROUND_STUDY.md](BACKGROUND_STUDY.md) keeps each center fixed and compares cross-class borders with same-class controls. It measures the effect of changing border pixels. The semantic role of those pixels remains uncertain.

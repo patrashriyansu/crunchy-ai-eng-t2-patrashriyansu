@@ -5,7 +5,7 @@
 | Scratch CNN and transfer learning | Done | train.py, results/metrics.json |
 | Augmentation comparison | Done | results/metrics.json |
 | Grad-CAM on correct and incorrect predictions | Done | results/gradcam.png |
-| Search for wrong-feature dependence | Partial | Border occlusion examined 73 errors. It establishes sensitivity, with background causality still unverified. See INTERPRETABILITY.md. |
+| Search for wrong-feature dependence | Controlled study completed | BACKGROUND_STUDY.md and results/background_study.json document 2,000 border replacements, including same-class controls. Semantic background causality remains unverified without masks. |
 | FGSM and interpretation | Done | results/adversarial.png, INTERPRETABILITY.md |
 | Colab GPU run evidence | Pending | Recorded run used CPU. CUDA support and experiment.ipynb are ready. A saved GPU run remains necessary. |
 | Public inference demo | Live on Render | web_demo.py, samples/ |

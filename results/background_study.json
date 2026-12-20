@@ -1,0 +1,62 @@
+{
+  "seed": 42,
+  "checkpoint_sha256": "49de223ad63fc79fd28dc28c21afe47e2423736a297f41d8b6ca7ad0dbaf0d6b",
+  "test_images": 200,
+  "center_pixels": "48x48",
+  "replaced_border_fraction": 0.4375,
+  "baseline_accuracy": 0.635,
+  "cross_class_pairs": 1800,
+  "same_class_pairs": 200,
+  "baseline_correct_cross_pairs": 1143,
+  "donor_class_flips": 119,
+  "donor_flip_rate_on_baseline_correct": 0.10411198600174978,
+  "same_class_accuracy_on_baseline_correct": 0.8661417322834646,
+  "mean_cross_target_probability_change": -0.17432913264725358,
+  "mean_same_target_probability_change": 0.0035066251223906876,
+  "examples": [
+    {
+      "target_index": 155,
+      "donor_index": 127,
+      "target": "AnnualCrop",
+      "donor": "Industrial",
+      "original_prediction": "AnnualCrop",
+      "replacement_prediction": "Industrial",
+      "same_class": false,
+      "target_probability_change": -0.28830671310424805,
+      "donor_probability_change": 0.6867308020591736
+    },
+    {
+      "target_index": 74,
+      "donor_index": 177,
+      "target": "River",
+      "donor": "Industrial",
+      "original_prediction": "River",
+      "replacement_prediction": "Industrial",
+      "same_class": false,
+      "target_probability_change": -0.36976009607315063,
+      "donor_probability_change": 0.6238631010055542
+    },
+    {
+      "target_index": 89,
+      "donor_index": 162,
+      "target": "Pasture",
+      "donor": "Industrial",
+      "original_prediction": "Pasture",
+      "replacement_prediction": "Industrial",
+      "same_class": false,
+      "target_probability_change": -0.5019201040267944,
+      "donor_probability_change": 0.6132956147193909
+    },
+    {
+      "target_index": 40,
+      "donor_index": 127,
+      "target": "River",
+      "donor": "Industrial",
+      "original_prediction": "River",
+      "replacement_prediction": "Industrial",
+      "same_class": false,
+      "target_probability_change": -0.35200807452201843,
+      "donor_probability_change": 0.5728577375411987
+    }
+  ]
+}
