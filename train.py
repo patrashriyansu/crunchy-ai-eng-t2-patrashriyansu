@@ -116,6 +116,9 @@ def accuracy(model, x, y):
 
 
 def fit(model, x, y, epochs, lr):
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model.to(device)
+    x, y = x.to(device), y.to(device)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     curve = []
     for e in range(epochs):
@@ -127,6 +130,7 @@ def fit(model, x, y, epochs, lr):
             loss.backward(); opt.step()
             total += float(loss.detach()) * len(ids)
         curve.append(total / len(x))
+    model.cpu()
     return curve
 
 
@@ -163,9 +167,11 @@ def main():
     base = ResNet18()
     base.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
     base.fc = nn.Identity(); base.eval()
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    base.to(device)
     def features(x):
         with torch.no_grad():
-            return torch.cat([base(normalize(b)) for b in x.split(32)])
+            return torch.cat([base(normalize(b).to(device)).cpu() for b in x.split(32)])
     ftr, fte = features(xtr), features(xte)
     head = nn.Linear(512, len(names))
     fit(head, ftr, ytr, 60, .003)
@@ -236,7 +242,7 @@ def main():
               "scratch_accuracy": scratch_acc, "transfer_accuracy": transfer_acc,
               "augmented_transfer_accuracy": aug_acc, "misclassifications": len(wrong),
               "gradcam_wrong_shown": min(4, len(wrong)), "border_heat_fractions": border_scores,
-              "border_occlusion_search":search, "attack": attack, "seconds": time.perf_counter()-start, "device": "CPU"}
+              "border_occlusion_search":search, "attack": attack, "seconds": time.perf_counter()-start, "device": "CUDA" if torch.cuda.is_available() else "CPU"}
     (out / "metrics.json").write_text(json.dumps(report, indent=2))
     plt.plot(curve); plt.xlabel("Epoch"); plt.ylabel("Training cross entropy")
     plt.tight_layout(); plt.savefig(out / "learning_curve.png"); plt.close()
