@@ -183,6 +183,10 @@ def main():
     chosen = (wrong[:4] + right[:4])
     if len(chosen) < 8:
         chosen = list(dict.fromkeys(wrong + right))[:8]
+    state={k:v.detach().cpu().numpy() for k,v in scratch.state_dict().items()}
+    np.savez_compressed(ROOT/"demo_model.npz", **state,
+                        images=(xte[chosen].numpy()*255).round().astype("uint8"),
+                        labels=yte[chosen].numpy(), names=np.array(names))
     fig, axes = plt.subplots(2, 4, figsize=(13, 7))
     border_scores = []
     for ax, i in zip(axes.flat, chosen):

@@ -11,3 +11,9 @@ Install `requirements.txt` in a virtual environment. Run `python train.py`. The 
 The recorded CPU run obtained 63.5% scratch accuracy, 88.0% transfer accuracy and 87.5% augmented transfer accuracy. See the metrics and interpretability report for limits. A GPU was unavailable on the recording machine. For GPU execution, adapt the device placement in the training loop or use a CPU Colab runtime.
 
 Dataset: https://github.com/phelber/EuroSAT
+
+## Public demo
+
+The public demo runs the saved trained model using NumPy. Training and evaluation scripts remain available locally.
+
+Install `requirements-web.txt` and run `python web_demo.py`. Open port 8000 or the port set by `PORT`.
